@@ -20,4 +20,7 @@ Run the script: python app.py
 
 
 The script will output the original text, classification, processed text, and whether masking was applied.
+<<<<<<< HEAD
 
+=======
+>>>>>>> 87f3ce6f565890fca7cbbaca49c515635d3af647

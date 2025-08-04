@@ -22,8 +22,8 @@ Run the script: python app.py
 The script will output the original text, classification, processed text, and whether masking was applied.
 
 
-
-Aadhaar Number Masking
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Aadhaar Number Masking
 To run the NER_ML.py script for Aadhaar number detection and masking:
 First-Time Run (Training)
 If running for the first time, ensure aadhaar_context_label_dataset (1).csv (with context and label columns) is in the project directory. Keep the script's main section as:

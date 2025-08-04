@@ -1,54 +1,131 @@
-Using the Aadhaar Classification Script
+# Aadhaar Classification and Masking System
+
+A two-stage machine learning system for detecting and masking Aadhaar numbers in text.
+
+## Files Overview
+
+- `app.py` - Stage 2 Model (Sensitive vs Non-Sensitive)
+- `app3.py` - Stage 1 Model (Aadhaar vs Non-Aadhaar)  
+- `app4.py` - Combined Two-Stage System
+
+## Datasets Required
+
+### For app3.py: `data/dataset (1).csv`
+```csv
+context,sequence,label
+"My Aadhaar is 1234 5678 9012","1234 5678 9012",aadhar
+"Call me at 9876543210","9876543210",non_aadhar
+```
+
+### For app.py: `data/core_context.csv`
+```csv
+context,label
+"Provide Aadhaar for verification",SENSITIVE
+"Training document about formats",NON_SENSITIVE
+```
+
+## Training Steps
+
+### 1. Train Stage 1 Model
+```bash
+python app3.py
+```
+Creates: `./sensitive_data_model/`
+
+### 2. Train Stage 2 Model
+
+**Before training app.py, UNCOMMENT these lines:**
+```python
+# Training phase
+dataset_path = "data/core_context.csv"
+train_model(dataset_path, epochs=7)
+```
+
+**COMMENT these lines:**
+```python
+# sample_texts = [...]
+# for text in sample_texts:
+#     result = load_model_and_process(...)
+```
+
+Run training:
+```bash
+python app.py
+```
+Creates: `./distilbert_aadhaar_model/` and `label_encoder_classes.npy`
+
+## Usage (After Training)
+
+### For app.py testing, reverse the comments:
+
+**COMMENT training lines:**
+```python
+# dataset_path = "data/core_context.csv"
+# train_model(dataset_path, epochs=7)
+```
+
+**UNCOMMENT testing lines:**
+```python
+sample_texts = [...]
+for text in sample_texts:
+    result = load_model_and_process(...)
+```
+
+### Run combined system:
+```bash
+python app4.py
+```
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Aadhaar NER Model
+
+Named Entity Recognition model to detect and mask Aadhaar numbers in text.
 
 
+## Dataset
 
-# 1. Training the Model
-To train a new model (only if needed):
+Place your CSV file: `data/aadhaar_context_label_dataset (1).csv`
 
-Ensure your dataset (core_context.csv) is in the project directory with context and label columns (labels: SENSITIVE or NON_SENSITIVE).
+CSV columns:
+- `context`: Original text with Aadhaar numbers
+- `label`: Text with Aadhaar numbers replaced by `[Aadhar Masked]`
 
-Run the script:python app.py
+## Usage
 
-# 2. After Training (Make sure to comment this section)
-To classify and mask Aadhaar numbers in new text using a pre-trained model:
+### Training Mode
 
-#dataset_path = "core_context.csv"
-
-#train_model(dataset_path, epochs=7)
-
-Run the script: python app.py
-
-
-The script will output the original text, classification, processed text, and whether masking was applied.
-
-
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-# Aadhaar Number Masking
-To run the NER_ML.py script for Aadhaar number detection and masking:
-First-Time Run (Training)
-If running for the first time, ensure aadhaar_context_label_dataset (1).csv (with context and label columns) is in the project directory. Keep the script's main section as:
+Uncomment in `NER_ML.py`:
+```python
 # Option 1: Train a new model
 print("Training model...")
-classifier.train('aadhaar_context_label_dataset (1).csv', epochs=10)
+classifier.train('data/aadhaar_context_label_dataset (1).csv', epochs=10) 
 classifier.save_model('./aadhaar_model')
+```
 
+Comment out:
+```python
 # Option 2: Load previously trained model
-# Uncomment this line if you have a saved model
-#classifier.load_model('./aadhaar_model')
+# classifier.load_model('./aadhaar_model')
+```
 
-Run:
-python NER_ML.py
+### Inference Mode
 
-After Training (Using Pre-Trained Model)
-Once training is complete and the model is saved in ./aadhaar_model, modify the script's main section to:
+Comment out:
+```python
 # Option 1: Train a new model
-#print("Training model...")
-#classifier.train('aadhaar_context_label_dataset (1).csv', epochs=10)
-#classifier.save_model('./aadhaar_model')
+# print("Training model...")
+# classifier.train('data/aadhaar_context_label_dataset (1).csv', epochs=10) 
+# classifier.save_model('./aadhaar_model')
+```
 
+Uncomment:
+```python
 # Option 2: Load previously trained model
-# Uncomment this line if you have a saved model
 classifier.load_model('./aadhaar_model')
+```
 
-Run:
+## Run
+
+```bash
 python NER_ML.py
+```

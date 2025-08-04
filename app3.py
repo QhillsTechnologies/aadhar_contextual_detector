@@ -165,20 +165,13 @@ def predict_from_context(model, tokenizer, context_text, device):
 # Main training code
 def main():
     # Load data (assuming you already have context, sequence, and label columns)
-    df = pd.read_csv('dataset (1).csv')
+    df = pd.read_csv('data/dataset (1).csv')
     
     # Prepare data
     df['context'] = df['context'].astype(str).str.strip()
     df['sequence'] = df['sequence'].astype(str).fillna('')  # Handle missing sequences
     df['label'] = df['label'].apply(lambda x: 1 if x == 'aadhar' else 0)
     
-    print(f"Dataset shape: {df.shape}")
-    print(f"Label distribution:\n{df['label'].value_counts()}")
-    print(f"Sequences available: {(df['sequence'] != '').sum()}")
-    
-    # Show some examples
-    print("\nSample data:")
-    print(df[['context', 'sequence', 'label']].head())
     
     # Split data
     train_texts, test_texts, train_sequences, test_sequences, train_labels, test_labels = train_test_split(

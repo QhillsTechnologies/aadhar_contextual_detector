@@ -218,8 +218,7 @@ def main():
     
     # Test cases
     test_cases = [
-        "I'm applying for a new credit card, and the bank has requested both my Aadhaar number for KYC verification and my existing credit card details for processing the application. My Aadhaar number is 1234-5678-9012 and my current credit card number is partially shared as 4321-3356-1225-1234, strictly for verification and eligibility checks as per RBI guidelines.",
-        "My Aadhaar number is 9876-5432-1098 and I need to update my address linked with it."
+        "My mobile number is 9876-5432-1098 and I need to update my address linked with it."
     ]
     
     print("=" * 80)

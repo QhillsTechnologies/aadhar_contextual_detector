@@ -4,6 +4,7 @@ venv
 /.venv/
 /.venv
 /distilbert_aadhaar_model/
+label_encoder_classes.npy/
 distilbert_aadhaar_model
 /distilbert_aadhaar_model
 distilbert_aadhaar_model/

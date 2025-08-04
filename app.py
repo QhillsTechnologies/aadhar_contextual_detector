@@ -197,7 +197,7 @@ def load_model_and_process(model_path, text_to_process):
 
 if __name__ == "__main__":
     # Training phase
-    # dataset_path = "core_context.csv"
+    # dataset_path = "data/core_context.csv"
     # train_model(dataset_path, epochs=7)  # Increased epochs
     
     # Example usage after training

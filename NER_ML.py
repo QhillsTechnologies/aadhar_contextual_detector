@@ -323,15 +323,15 @@ if __name__ == "__main__":
    
     # Option 1: Train a new model
     # print("Training model...")
-    # classifier.train('aadhaar_context_label_dataset (1).csv', epochs=10)
+    # classifier.train('data/aadhaar_context_label_dataset (1).csv', epochs=10) 
     # classifier.save_model('./aadhaar_model')
     
     # Option 2: Load previously trained model
     # Uncomment this line if you have a saved model
-    # classifier.load_model('./aadhaar_model')
+    classifier.load_model('./aadhaar_model')
     
     # Test prediction
-    test_text = "Aadhar1234-5678-9012"
+    test_text = "I have an Aadhaar number 1234 5678 9012 and my mobile number is 9876543298 also my credit card number is 4321-3356-1225-1234."
     masked_text = classifier.predict_and_mask(test_text)
     print(f"Original: {test_text}")
     print(f"Masked: {masked_text}")

@@ -197,13 +197,14 @@ def load_model_and_process(model_path, text_to_process):
 
 if __name__ == "__main__":
     # Training phase
-    dataset_path = "core_context.csv"
-    train_model(dataset_path, epochs=7)  # Increased epochs
+    # dataset_path = "core_context.csv"
+    # train_model(dataset_path, epochs=7)  # Increased epochs
     
     # Example usage after training
     sample_texts = [
-        "I'm applying for a new bank account and they've requested my Aadhaar details for KYC verification. My Aadhaar number is 1234 5678 9012 and I understand this will be used for identity verification purposes. Please ensure this information is stored securely and only used for the intended banking services. I'll also need to provide the physical copy during my branch visit.",
-        "I'm creating a training manual for our customer service team about Indian identity documents. The Aadhaar system uses a 12-digit unique identification number that follows the format XXXX XXXX XXXX. This is important for our staff to understand when handling customer verification requests. The actual numbers are confidential and should never be shared in training materials."
+        "I'm applying for a new bank account and they've requested my Aadhaar details for KYC verification. My Aadhaar number is 123456789012 and I understand this will be used for identity verification purposes. Please ensure this information is stored securely and only used for the intended banking services. I'll also need to provide the physical copy during my branch visit.",
+        "I'm creating a training manual for our customer service team about Indian identity documents. The Aadhaar system uses a 12-digit unique identification number that follows the format XXXX XXXX XXXX. This is important for our staff to understand when handling customer verification requests. The actual numbers are confidential and should never be shared in training materials.",
+        "this is my mobile number 9834 2049 4089 1234"
 
     ]
     

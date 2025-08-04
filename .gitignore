@@ -16,3 +16,6 @@ distilbert_aadhaar_model/vocab.txt
 distilbert_aadhaar_model/tokenizer.json
 distilbert_aadhaar_model/special_tokens_map.json
 distilbert_aadhaar_model/added_tokens.json
+aadhaar_model/
+sensitive_data_model/
+app2.py
